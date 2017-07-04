@@ -1,4 +1,7 @@
-##### Table of Contents  
+This is an overview of the API of Not2Do and will be primarily of interest to developers.
+
+# Table of Contents
+
 [Login](#login)
 
 [Signup](#signup)
