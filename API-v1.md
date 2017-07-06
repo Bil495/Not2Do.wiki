@@ -393,7 +393,7 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
     **Content:** 
   ```javascript
     { error: 0,
-        user: { id: 24, username: "okapi", name: "Okapi", surname: "Tech.", pp_url: "https://asd.com/i.jpg, bio: "wowow", followers: 23, followed: 245},
+        user: { id: 24, username: "okapi", name: "Okapi", surname: "Tech.", pp_url: "https://asd.com/i.jpg", bio: "wowow", followers: 23, followed: 245},
         participating: [
             {not2do_id: 1234, username: "johndoe", name: "John", surname: "Doe", pp_url: null, content: "I wont smoke", created_at: "2017-07-02 16:08:02 +0000", participants: 135, failed: 0},
             {not2do_id: 1235, username: "johndoe2", name: "John", surname: "Doe", pp_url: null, content: "I wont drink", created_at: "2017-07-01 16:08:02 +0000", participants: 123, failed: 1}
@@ -788,7 +788,7 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
     **Content:** 
   ```javascript
     { error: 0,
-        user: { id: 24, username: "okapi", name: "Okapi", surname: "Tech.", pp_url: "https://asd.com/i.jpg, bio: "wowow", followers: 23, followed: 245},
+        user: { id: 24, username: "okapi", name: "Okapi", surname: "Tech.", pp_url: "https://asd.com/i.jpg", bio: "wowow", followers: 23, followed: 245},
         participating: [
             {not2do_id: 1234, username: "johndoe", name: "John", surname: "Doe", pp_url: null, content: "I wont smoke", created_at: "2017-07-02 16:08:02 +0000", participants: 135, failed: 0},
             {not2do_id: 1235, username: "johndoe2", name: "John", surname: "Doe", pp_url: null, content: "I wont drink", created_at: "2017-07-01 16:08:02 +0000", participants: 123, failed: 1}
