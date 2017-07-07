@@ -53,17 +53,17 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ username: "johndoe", token : "abcsd832bdf3", error: 0 }`
+    **Content:** `{ username: "johndoe", token : "abcsd832bdf3", error: false }`
  
 * **Error Response:**
 
   * **Code:** 404 NOT FOUND <br />
-    **Content:** `{ error: 1, error_msg : "Username doesn't exist" }`
+    **Content:** `{ error: true, error_msg : "Username doesn't exist" }`
 
   OR
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "Wrong password" }`
+    **Content:** `{ error: true, error_msg : "Wrong password" }`
 
 * **Sample Call:**
 
@@ -105,17 +105,17 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ username: "johndoe", token : "abcsd832bdf3", error: 0 }`
+    **Content:** `{ username: "johndoe", token : "abcsd832bdf3", error: false }`
  
 * **Error Response:**
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "Email already using." }`
+    **Content:** `{ error: true, error_msg : "Email already using." }`
 
   OR
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "Username already taken." }`
+    **Content:** `{ error: true, error_msg : "Username already taken." }`
 
 * **Sample Call:**
 
@@ -169,12 +169,12 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
 * **Error Response:**
 
   * **Code:** 404 NOT FOUND <br />
-    **Content:** `{ error: 1, error_msg : "User doesn't exist" }`
+    **Content:** `{ error: true, error_msg : "User doesn't exist" }`
 
   OR
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "You are unauthorized to make this request." }`
+    **Content:** `{ error: true, error_msg : "You are unauthorized to make this request." }`
 
 * **Sample Call:**
 
@@ -218,17 +218,17 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ message : "Success", error: 0 }`
+    **Content:** `{ message : "Success", error: false }`
  
 * **Error Response:**
 
   * **Code:** 404 NOT FOUND <br />
-    **Content:** `{ error: 1, error_msg : "User doesn't exist" }`
+    **Content:** `{ error: true, error_msg : "User doesn't exist" }`
 
   OR
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "You are unauthorized to make this request." }`
+    **Content:** `{ error: true, error_msg : "You are unauthorized to make this request." }`
 
 * **Sample Call:**
 
@@ -270,7 +270,7 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
     **Content:** `
  
   ```javascript
-    { error: 0,
+    { error: false,
         not2do: {not2do_id: 125, username: "johndoe", name: "John", surname: "Doe", pp_url: null, content: "I wont smoke", created_at: "2017-07-02 16:08:02 +0000", participants: 135, failed: -1}
     }
   ```
@@ -278,17 +278,17 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
 * **Error Response:**
 
   * **Code:** 404 NOT FOUND <br />
-    **Content:** `{ error: 1, error_msg : "Not2Do doesn't exist." }`
+    **Content:** `{ error: true, error_msg : "Not2Do doesn't exist." }`
 
   OR
   
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "You are unauthorized to make this request." }`
+    **Content:** `{ error: true, error_msg : "You are unauthorized to make this request." }`
 
   OR
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "This not2do is private." }`
+    **Content:** `{ error: true, error_msg : "This not2do is private." }`
 
 * **Sample Call:**
 
@@ -334,7 +334,7 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
   * **Code:** 200 <br />
     **Content:** 
   ```javascript
-    { error: 0,
+    { error: false,
         not2dos: [
             {not2do_id: 1234, username: "johndoe", name: "John", surname: "Doe", pp_url: null, content: "I wont smoke", created_at: "2017-07-02 16:08:02 +0000", participants: 135, failed: -1},
             {not2do_id: 1235, username: "johndoe2", name: "John", surname: "Doe", pp_url: null, content: "I wont drink", created_at: "2017-07-01 16:08:02 +0000", participants: 123, failed: 1}
@@ -346,7 +346,7 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
 
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "You are unauthorized to make this request." }`
+    **Content:** `{ error: true, error_msg : "You are unauthorized to make this request." }`
 
 * **Sample Call:**
 
@@ -392,7 +392,7 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
   * **Code:** 200 <br />
     **Content:** 
   ```javascript
-    { error: 0,
+    { error: false,
         user: { id: 24, username: "okapi", name: "Okapi", surname: "Tech.", pp_url: "https://asd.com/i.jpg", bio: "wowow", followers: 23, followed: 245},
         participating: [
             {not2do_id: 1234, username: "johndoe", name: "John", surname: "Doe", pp_url: null, content: "I wont smoke", created_at: "2017-07-02 16:08:02 +0000", participants: 135, failed: 0},
@@ -415,12 +415,12 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
 * **Error Response:**
 
   * **Code:** 404 NOT FOUND <br />
-    **Content:** `{ error: 1, error_msg : "User doesn't exist" }`
+    **Content:** `{ error: true, error_msg : "User doesn't exist" }`
 
   OR
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "You are unauthorized to make this request." }`
+    **Content:** `{ error: true, error_msg : "You are unauthorized to make this request." }`
 
 * **Sample Call:**
 
@@ -462,22 +462,22 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ message : "Success", id: 235, error: 0 }`
+    **Content:** `{ message : "Success", id: 235, error: false }`
  
 * **Error Response:**
 
   * **Code:** 404 NOT FOUND <br />
-    **Content:** `{ error: 1, error_msg : "Supervisor doesn't exist." }`
+    **Content:** `{ error: true, error_msg : "Supervisor doesn't exist." }`
 
   OR
   
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "You are unauthorized to make this request." }`
+    **Content:** `{ error: true, error_msg : "You are unauthorized to make this request." }`
 
   OR
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "Supervisor is not following you." }`
+    **Content:** `{ error: true, error_msg : "Supervisor is not following you." }`
 
 * **Sample Call:**
 
@@ -519,7 +519,7 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
     **Content:** `
  
   ```javascript
-    { error: 0,
+    { error: false,
         participants: [
             { id: 24, username: "okapi", name: "Okapi", surname: "Tech.", pp_url: "https://asd.com/i.jpg"},
             { id: 25, username: "okapi1", name: "Okapi", surname: "Tech.", pp_url: "https://asd.com/i.jpg"},
@@ -532,17 +532,17 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
 * **Error Response:**
 
   * **Code:** 404 NOT FOUND <br />
-    **Content:** `{ error: 1, error_msg : "Not2Do doesn't exist." }`
+    **Content:** `{ error: true, error_msg : "Not2Do doesn't exist." }`
 
   OR
   
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "You are unauthorized to make this request." }`
+    **Content:** `{ error: true, error_msg : "You are unauthorized to make this request." }`
 
   OR
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "This not2do is private." }`
+    **Content:** `{ error: true, error_msg : "This not2do is private." }`
 
 * **Sample Call:**
 
@@ -587,32 +587,32 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ message : "Success", error: 0 }`
+    **Content:** `{ message : "Success", error: false }`
  
 * **Error Response:**
 
   * **Code:** 404 NOT FOUND <br />
-    **Content:** `{ error: 1, error_msg : "Not2Do doesn't exist" }`
+    **Content:** `{ error: true, error_msg : "Not2Do doesn't exist" }`
 
   OR
 
   * **Code:** 404 NOT FOUND <br />
-    **Content:** `{ error: 1, error_msg : "Supervisor doesn't exist." }`
+    **Content:** `{ error: true, error_msg : "Supervisor doesn't exist." }`
 
   OR
   
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "You are unauthorized to make this request." }`
+    **Content:** `{ error: true, error_msg : "You are unauthorized to make this request." }`
 
   OR
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "This not2do is private." }`
+    **Content:** `{ error: true, error_msg : "This not2do is private." }`
 
   OR
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "Supervisor is not following you." }`
+    **Content:** `{ error: true, error_msg : "Supervisor is not following you." }`
 
 * **Sample Call:**
 
@@ -656,32 +656,32 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ message : "Success", error: 0 }`
+    **Content:** `{ message : "Success", error: false }`
  
 * **Error Response:**
 
   * **Code:** 404 NOT FOUND <br />
-    **Content:** `{ error: 1, error_msg : "Not2Do doesn't exist" }`
+    **Content:** `{ error: true, error_msg : "Not2Do doesn't exist" }`
 
   OR
   
     * **Code:** 404 NOT FOUND <br />
-    **Content:** `{ error: 1, error_msg : "This user doesn't participate given Not2Do" }`
+    **Content:** `{ error: true, error_msg : "This user doesn't participate given Not2Do" }`
 
   OR
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "You are unauthorized to make this request." }`
+    **Content:** `{ error: true, error_msg : "You are unauthorized to make this request." }`
 
   OR
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "This not2do is private." }`
+    **Content:** `{ error: true, error_msg : "This not2do is private." }`
 
   OR
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "You are not supervising this user." }`
+    **Content:** `{ error: true, error_msg : "You are not supervising this user." }`
 
 * **Sample Call:**
 
@@ -727,7 +727,7 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
   * **Code:** 200 <br />
     **Content:** 
   ```javascript
-    { error: 0,
+    { error: false,
         not2dos: [
             {not2do_id: 1234, username: "johndoe", name: "John", surname: "Doe", pp_url: null, content: "I wont smoke", created_at: "2017-07-02 16:08:02 +0000", participants: 135, failed: -1},
             {not2do_id: 1235, username: "johndoe2", name: "John", surname: "Doe", pp_url: null, content: "I wont drink", created_at: "2017-07-01 16:08:02 +0000", participants: 123, failed: 1}
@@ -739,7 +739,7 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
 
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "You are unauthorized to make this request." }`
+    **Content:** `{ error: true, error_msg : "You are unauthorized to make this request." }`
 
 * **Sample Call:**
 
@@ -787,7 +787,7 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
   * **Code:** 200 <br />
     **Content:** 
   ```javascript
-    { error: 0,
+    { error: false,
         user: { id: 24, username: "okapi", name: "Okapi", surname: "Tech.", pp_url: "https://asd.com/i.jpg", bio: "wowow", followers: 23, followed: 245},
         participating: [
             {not2do_id: 1234, username: "johndoe", name: "John", surname: "Doe", pp_url: null, content: "I wont smoke", created_at: "2017-07-02 16:08:02 +0000", participants: 135, failed: 0},
@@ -803,12 +803,12 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
 * **Error Response:**
 
   * **Code:** 404 NOT FOUND <br />
-    **Content:** `{ error: 1, error_msg : "User doesn't exist" }`
+    **Content:** `{ error: true, error_msg : "User doesn't exist" }`
 
   OR
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: 1, error_msg : "You are unauthorized to make this request." }`
+    **Content:** `{ error: true, error_msg : "You are unauthorized to make this request." }`
 
 * **Sample Call:**
 
