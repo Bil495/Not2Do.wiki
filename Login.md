@@ -45,7 +45,7 @@ Returns a token for the user.
 }
 ```
 
-### Sample Calls
+### Sample Call
 
 ```
 curl -H "Content-Type: application/json" -H "Accept: application/json" -X POST -d '{"username":"x","password":"x"}' https://not2do.herokuapp.com/login
