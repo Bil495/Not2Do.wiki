@@ -1,49 +1,52 @@
-<a name="login"></a>
-**Login**
-----
-  Returns a token for the user.
+Returns a token for the user.
 
-* **URL**
+### URL
 
-  /api/v1/login
+`/login`
 
-* **Method:**
+### Method
 
-  `POST`
+`POST`
 
-* **Data Params**
+### Data Params
 
-    ```javascript
+```
+{
+  "username" : "x",    // String
+  "password" : "x"     // String
+}
+```
+
+### Success Response
+
+* Code: 200 OK
+* Content:
+```
+{
+  "status": "success",
+  "user":
     {
-        username : [string],
-        password : [alphanumeric]
-    }
-  ```
-
-* **Success Response:**
-
-  * **Code:** 200 <br />
-    **Content:** `{ username: "johndoe", token : "abcsd832bdf3", error: false }`
+      "name": "x",
+      "surname": "x",
+      "username": "x",
+      "email": "x@x"
+     }
+}
+```
  
-* **Error Response:**
+### Error Response
 
-  * **Code:** 404 NOT FOUND <br />
-    **Content:** `{ error: true, error_msg : "Username doesn't exist" }`
+* Code: 401 Unauthorized
+* Content:
+```
+{
+  "status": "error",
+  "message": "Invalid username or password!"
+}
+```
 
-  OR
+### Sample Calls
 
-  * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error: true, error_msg : "Wrong password" }`
-
-* **Sample Call:**
-
-  ```javascript
-    $.ajax({
-      url: "/api/v1/login",
-      data: { username: username, password: pass},
-      type : "POST",
-      success : function(r) {
-        console.log(r);
-      }
-    });
-  ```
+```
+curl -H "Content-Type: application/json" -H "Accept: application/json" -X POST -d '{"username":"x","password":"x"}' https://not2do.herokuapp.com/login
+```
