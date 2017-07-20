@@ -2,7 +2,7 @@ This is an overview of the API of Not2Do and will be primarily of interest to de
 
 # Table of Contents
 
-[Login](#login)
+[[Login]]
 
 [Signup](#signup)
 
