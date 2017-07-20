@@ -1,5 +1,3 @@
-Returns a token for the user.
-
 ### URL
 
 `/login`
